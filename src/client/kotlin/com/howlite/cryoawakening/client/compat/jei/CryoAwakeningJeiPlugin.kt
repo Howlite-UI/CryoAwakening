@@ -3,7 +3,9 @@ package com.howlite.cryoawakening.client.compat.jei
 import com.howlite.cryoawakening.CryoAwakening
 import com.howlite.cryoawakening.ModBlocks
 import com.howlite.cryoawakening.client.render.gui.BreezeFoundryScreen
+import com.howlite.cryoawakening.client.render.gui.CryoReviverScreen
 import com.howlite.cryoawakening.recipe.BreezeFoundryRecipes
+import com.howlite.cryoawakening.recipe.CryoReviverRecipes
 import mezz.jei.api.IModPlugin
 import mezz.jei.api.JeiPlugin
 import mezz.jei.api.registration.IGuiHandlerRegistration
@@ -23,7 +25,8 @@ class CryoAwakeningJeiPlugin : IModPlugin {
 
     override fun registerCategories(registration: IRecipeCategoryRegistration) {
         registration.addRecipeCategories(
-            BreezeFoundryRecipeCategory(registration.jeiHelpers.guiHelper)
+            BreezeFoundryRecipeCategory(registration.jeiHelpers.guiHelper),
+            CryoReviverRecipeCategory(registration.jeiHelpers.guiHelper)
         )
     }
 
@@ -38,12 +41,28 @@ class CryoAwakeningJeiPlugin : IModPlugin {
             )
         }
         registration.addRecipes(BreezeFoundryRecipeCategory.RECIPE_TYPE, recipes)
+
+        val reviverRecipes = CryoReviverRecipes.RECIPES.map {
+            CryoReviverJeiRecipe(
+                specimens = it.specimenList,
+                catalysts = it.catalystList,
+                output = it.output,
+                windCost = it.windCost,
+                reviveTimeTicks = it.reviveTimeTicks,
+                accentRgb = it.accentRgb
+            )
+        }
+        registration.addRecipes(CryoReviverRecipeCategory.RECIPE_TYPE, reviverRecipes)
     }
 
     override fun registerRecipeCatalysts(registration: IRecipeCatalystRegistration) {
         registration.addRecipeCatalyst(
             ModBlocks.BREEZE_FOUNDRY,
             BreezeFoundryRecipeCategory.RECIPE_TYPE
+        )
+        registration.addRecipeCatalyst(
+            ModBlocks.CRYO_REVIVER,
+            CryoReviverRecipeCategory.RECIPE_TYPE
         )
     }
 
@@ -52,6 +71,11 @@ class CryoAwakeningJeiPlugin : IModPlugin {
             BreezeFoundryScreen::class.java,
             84, 35, 20, 20,
             BreezeFoundryRecipeCategory.RECIPE_TYPE
+        )
+        registration.addRecipeClickArea(
+            CryoReviverScreen::class.java,
+            72, 24, 56, 38,
+            CryoReviverRecipeCategory.RECIPE_TYPE
         )
     }
 }

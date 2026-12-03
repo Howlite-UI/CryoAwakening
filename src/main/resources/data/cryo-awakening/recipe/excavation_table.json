@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "cryo-awakening:raw_bismuth",
+    "B": "minecraft:brush",
+    "S": "cryo-awakening:shivering_shale_stone",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "RBR",
+    "SSS",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cryo-awakening:excavation_table"
+  }
+}

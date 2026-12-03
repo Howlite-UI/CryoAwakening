@@ -1,0 +1,8 @@
+{
+  "parent": "cryo-awakening:block/thawer_egg",
+  "textures": {
+    "particle": "cryo-awakening:block/sprouter_egg_side",
+    "side": "cryo-awakening:block/sprouter_egg_side",
+    "top": "cryo-awakening:block/sprouter_egg_top"
+  }
+}

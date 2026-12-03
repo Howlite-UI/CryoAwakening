@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "cryo-awakening:raw_bismuth",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "  B",
+    " I ",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "cryo-awakening:excavation_chisel"
+  }
+}

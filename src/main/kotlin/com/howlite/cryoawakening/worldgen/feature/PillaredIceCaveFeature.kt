@@ -437,6 +437,17 @@ class PillaredIceCaveFeature(codec: Codec<NoneFeatureConfiguration>) :
             placedAny = true
         }
 
+        // 1.6. Gisements de fossiles incrustés dans la roche et la glace (Schiste Fossilisé & Ambre Glaciaire)
+        val placedFossils = generateFossilDeposits(
+            world, cxMin, cxMax, czMin, czMax,
+            centerX, centerZ, radX, radZ, domeSeed,
+            chunkX, chunkZ,
+            amp1, amp2, amp3, phi1, phi2, phi3
+        )
+        if (placedFossils) {
+            placedAny = true
+        }
+
         // ── GÉNÉRATION DU ROCHER GLACÉ DE SURFACE (INDICATEUR DE SURFACE & CRYO-VENTS) ──────────────
         val placedSurface = generateSurfaceRockOutcropping(world, cxMin, cxMax, czMin, czMax, centerX, centerZ, domeSeed)
         if (placedSurface) {
@@ -948,6 +959,96 @@ class PillaredIceCaveFeature(codec: Codec<NoneFeatureConfiguration>) :
                 world.setBlock(targetLeafPos, leafState, PLACE_FLAG)
                 pilesPlaced++
                 placedAny = true
+            }
+        }
+
+        return placedAny
+    }
+
+    // ── GISEMENTS DE FOSSILES INCRUSTÉS (SCHISTE FOSSILISÉ & AMBRE GLACIAIRE) ──
+
+    /**
+     * Incruste des poches visibles de Fossilized Shale (dans la roche du sol/parois)
+     * et de Glacial Amber (dans la glace des bassins Gours / veines / piliers) au sein de la cathédrale.
+     */
+    private fun generateFossilDeposits(
+        world: WorldGenLevel,
+        cxMin: Int, cxMax: Int,
+        czMin: Int, czMax: Int,
+        centerX: Int, centerZ: Int,
+        radX: Double, radZ: Double,
+        domeSeed: Long,
+        chunkX: Int, chunkZ: Int,
+        amp1: Double, amp2: Double, amp3: Double,
+        phi1: Double, phi2: Double, phi3: Double
+    ): Boolean {
+        val fSeed = chunkX.toLong() * 612849271L xor chunkZ.toLong() * 981726351L xor domeSeed xor 0xF055L
+        val mpos = BlockPos.MutableBlockPos()
+        var placedAny = false
+
+        // 1. Poches de Schiste Fossilisé (3 à 6 blocs visibles par chunk dans la roche du sol)
+        val shaleAttempts = 5 + (hash1D(fSeed xor 0x101L) * 4).toInt()
+        for (i in 0 until shaleAttempts) {
+            val s = fSeed xor (i.toLong() * 0x31337L)
+            val ox = cxMin + 1 + (hash1D(s xor 0x11L) * 14).toInt()
+            val oz = czMin + 1 + (hash1D(s xor 0x22L) * 14).toInt()
+
+            val dx = (ox - centerX) / radX
+            val dz = (oz - centerZ) / radZ
+            val theta = atan2(dz, dx)
+            val deform = 1.0 + amp1 * sin(2.0 * theta + phi1) + amp2 * cos(3.0 * theta + phi2) + amp3 * sin(5.0 * theta + phi3)
+            if (sqrt(dx * dx + dz * dz) / deform > 0.92) continue
+
+            val groundY = findSolidGroundY(world, ox, oz, -48)
+            if (groundY == -999) continue
+
+            mpos.set(ox, groundY, oz)
+            val st = world.getBlockState(mpos)
+            if (st.`is`(ModBlocks.SHIVERING_SHALE_STONE) || st.`is`(ModBlocks.FROZEN_FLYSCH) || st.`is`(ModBlocks.RIMECRUST)) {
+                world.setBlock(mpos, ModBlocks.FOSSILIZED_SHALE.defaultBlockState(), PLACE_FLAG)
+                placedAny = true
+                // 40% de chance de former une petite poche de 2 blocs adjacents
+                if (hash1D(s xor 0x33L) < 0.40) {
+                    val nx = ox + if (hash1D(s xor 0x44L) < 0.5) 1 else 0
+                    val nz = oz + if (nx == ox) 1 else 0
+                    if (nx in cxMin..cxMax && nz in czMin..czMax) {
+                        val nPos = BlockPos(nx, groundY, nz)
+                        val nSt = world.getBlockState(nPos)
+                        if (nSt.`is`(ModBlocks.SHIVERING_SHALE_STONE) || nSt.`is`(ModBlocks.FROZEN_FLYSCH)) {
+                            world.setBlock(nPos, ModBlocks.FOSSILIZED_SHALE.defaultBlockState(), PLACE_FLAG)
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Poches d'Ambre Glaciaire incrustées dans la Blue Ice / Packed Ice des bassins et piliers
+        val amberAttempts = 4 + (hash1D(fSeed xor 0x202L) * 4).toInt()
+        for (i in 0 until amberAttempts) {
+            val s = fSeed xor (i.toLong() * 0x7A7A7L)
+            val ox = cxMin + 1 + (hash1D(s xor 0x55L) * 14).toInt()
+            val oz = czMin + 1 + (hash1D(s xor 0x66L) * 14).toInt()
+
+            val dx = (ox - centerX) / radX
+            val dz = (oz - centerZ) / radZ
+            val theta = atan2(dz, dx)
+            val deform = 1.0 + amp1 * sin(2.0 * theta + phi1) + amp2 * cos(3.0 * theta + phi2) + amp3 * sin(5.0 * theta + phi3)
+            if (sqrt(dx * dx + dz * dz) / deform > 0.90) continue
+
+            // Scanner la colonne du sol aux bas piliers pour trouver un bloc de glace exposé à l'air
+            for (y in -54..-36) {
+                mpos.set(ox, y, oz)
+                val st = world.getBlockState(mpos)
+                if (st.`is`(Blocks.BLUE_ICE) || st.`is`(Blocks.PACKED_ICE) || st.`is`(ModBlocks.BLUE_FROZEN_FLYSCH)) {
+                    val aboveAir = world.isEmptyBlock(BlockPos(ox, y + 1, oz)) ||
+                        world.isEmptyBlock(BlockPos(ox + 1, y, oz)) ||
+                        world.isEmptyBlock(BlockPos(ox - 1, y, oz))
+                    if (aboveAir) {
+                        world.setBlock(mpos, ModBlocks.GLACIAL_AMBER.defaultBlockState(), PLACE_FLAG)
+                        placedAny = true
+                        break
+                    }
+                }
             }
         }
 

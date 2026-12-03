@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cryo-awakening:block/excavation_table_front",
+    "north": "cryo-awakening:block/excavation_table_front",
+    "south": "cryo-awakening:block/excavation_table_side",
+    "east": "cryo-awakening:block/excavation_table_side",
+    "west": "cryo-awakening:block/excavation_table_side",
+    "up": "cryo-awakening:block/excavation_table_top",
+    "down": "cryo-awakening:block/excavation_table_bottom"
+  }
+}

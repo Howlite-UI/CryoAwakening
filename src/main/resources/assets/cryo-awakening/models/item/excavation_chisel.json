@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "cryo-awakening:item/excavation_chisel"
+  }
+}

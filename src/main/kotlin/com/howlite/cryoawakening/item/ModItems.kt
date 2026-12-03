@@ -2,6 +2,7 @@ package com.howlite.cryoawakening.item
 
 import com.howlite.cryoawakening.CryoAwakening
 import com.howlite.cryoawakening.entity.ModEntities
+import net.minecraft.ChatFormatting
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -103,11 +104,77 @@ object ModItems {
             .stacksTo(16)
     )
 
+    // --- Excavation & Fossiles Intacts (Phase 1 Réanimation) ---
+    val EXCAVATION_CHISEL_KEY: ResourceKey<Item> = itemKey("excavation_chisel")
+    val EXCAVATION_CHISEL: Item = ExcavationChiselItem(
+        Item.Properties()
+            .setId(EXCAVATION_CHISEL_KEY)
+            .stacksTo(1)
+            .durability(256)
+    )
+
+    val FOSSIL_FRAGMENTS_KEY: ResourceKey<Item> = itemKey("fossil_fragments")
+    val FOSSIL_FRAGMENTS: Item = Item(Item.Properties().setId(FOSSIL_FRAGMENTS_KEY))
+
+    val INTACT_LILAC_FOSSIL_KEY: ResourceKey<Item> = itemKey("intact_lilac_fossil")
+    val INTACT_LILAC_FOSSIL: Item = IntactSpecimenItem(
+        Item.Properties().setId(INTACT_LILAC_FOSSIL_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.specimen.flora",
+        "tooltip.cryo-awakening.specimen.lilac",
+        ChatFormatting.LIGHT_PURPLE
+    )
+
+    val INTACT_LUMESH_SPORE_KEY: ResourceKey<Item> = itemKey("intact_lumesh_spore")
+    val INTACT_LUMESH_SPORE: Item = IntactSpecimenItem(
+        Item.Properties().setId(INTACT_LUMESH_SPORE_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.specimen.flora",
+        "tooltip.cryo-awakening.specimen.lumesh",
+        ChatFormatting.GOLD
+    )
+
+    val INTACT_RIMEBLOOM_MOSS_KEY: ResourceKey<Item> = itemKey("intact_rimebloom_moss")
+    val INTACT_RIMEBLOOM_MOSS: Item = IntactSpecimenItem(
+        Item.Properties().setId(INTACT_RIMEBLOOM_MOSS_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.specimen.flora",
+        "tooltip.cryo-awakening.specimen.rimebloom",
+        ChatFormatting.GREEN
+    )
+
+    val INTACT_THAWER_FOSSIL_KEY: ResourceKey<Item> = itemKey("intact_thawer_fossil")
+    val INTACT_THAWER_FOSSIL: Item = IntactSpecimenItem(
+        Item.Properties().setId(INTACT_THAWER_FOSSIL_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.specimen.fauna",
+        "tooltip.cryo-awakening.specimen.thawer",
+        ChatFormatting.AQUA
+    )
+
+    val INTACT_SPROUTER_FOSSIL_KEY: ResourceKey<Item> = itemKey("intact_sprouter_fossil")
+    val INTACT_SPROUTER_FOSSIL: Item = IntactSpecimenItem(
+        Item.Properties().setId(INTACT_SPROUTER_FOSSIL_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.specimen.fauna",
+        "tooltip.cryo-awakening.specimen.sprouter",
+        ChatFormatting.GREEN
+    )
+
     val GAWKER_SPAWN_EGG_KEY: ResourceKey<Item> = itemKey("gawker_spawn_egg")
     val GAWKER_SPAWN_EGG: Item = SpawnEggItem(
         Item.Properties()
             .setId(GAWKER_SPAWN_EGG_KEY)
             .spawnEgg(ModEntities.GAWKER)
+    )
+
+    val THAWER_SPAWN_EGG_KEY: ResourceKey<Item> = itemKey("thawer_spawn_egg")
+    val THAWER_SPAWN_EGG: Item = SpawnEggItem(
+        Item.Properties()
+            .setId(THAWER_SPAWN_EGG_KEY)
+            .spawnEgg(ModEntities.THE_THAWER)
+    )
+
+    val SPROUTER_SPAWN_EGG_KEY: ResourceKey<Item> = itemKey("sprouter_spawn_egg")
+    val SPROUTER_SPAWN_EGG: Item = SpawnEggItem(
+        Item.Properties()
+            .setId(SPROUTER_SPAWN_EGG_KEY)
+            .spawnEgg(ModEntities.THE_SPROUTER)
     )
 
     // --- Items Lumesh & Flore ---
@@ -247,7 +314,16 @@ object ModItems {
         Registry.register(BuiltInRegistries.ITEM, GALE_BOOMERANG_KEY, GALE_BOOMERANG)
         Registry.register(BuiltInRegistries.ITEM, CLAWSHOT_KEY, CLAWSHOT)
         Registry.register(BuiltInRegistries.ITEM, INFILTRATION_PEARL_KEY, INFILTRATION_PEARL)
+        Registry.register(BuiltInRegistries.ITEM, EXCAVATION_CHISEL_KEY, EXCAVATION_CHISEL)
+        Registry.register(BuiltInRegistries.ITEM, FOSSIL_FRAGMENTS_KEY, FOSSIL_FRAGMENTS)
+        Registry.register(BuiltInRegistries.ITEM, INTACT_LILAC_FOSSIL_KEY, INTACT_LILAC_FOSSIL)
+        Registry.register(BuiltInRegistries.ITEM, INTACT_LUMESH_SPORE_KEY, INTACT_LUMESH_SPORE)
+        Registry.register(BuiltInRegistries.ITEM, INTACT_RIMEBLOOM_MOSS_KEY, INTACT_RIMEBLOOM_MOSS)
+        Registry.register(BuiltInRegistries.ITEM, INTACT_THAWER_FOSSIL_KEY, INTACT_THAWER_FOSSIL)
+        Registry.register(BuiltInRegistries.ITEM, INTACT_SPROUTER_FOSSIL_KEY, INTACT_SPROUTER_FOSSIL)
         Registry.register(BuiltInRegistries.ITEM, GAWKER_SPAWN_EGG_KEY, GAWKER_SPAWN_EGG)
+        Registry.register(BuiltInRegistries.ITEM, THAWER_SPAWN_EGG_KEY, THAWER_SPAWN_EGG)
+        Registry.register(BuiltInRegistries.ITEM, SPROUTER_SPAWN_EGG_KEY, SPROUTER_SPAWN_EGG)
 
         // Items Lumesh & Flore
         Registry.register(BuiltInRegistries.ITEM, LUMESH_SEED_KEY, LUMESH_SEED)

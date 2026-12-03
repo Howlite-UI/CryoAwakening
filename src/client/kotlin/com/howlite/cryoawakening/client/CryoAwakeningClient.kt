@@ -4,11 +4,14 @@ import com.howlite.cryoawakening.CryoAwakening
 import com.howlite.cryoawakening.ModBlocks
 import com.howlite.cryoawakening.ModParticleTypes
 import com.howlite.cryoawakening.client.particle.StylizedWindTrailParticle
+import com.howlite.cryoawakening.client.render.CryoReviverBlockEntityRenderer
 import com.howlite.cryoawakening.client.render.CryoTombBlockEntityRenderer
 import com.howlite.cryoawakening.client.render.GaleBellowsBlockEntityRenderer
 import com.howlite.cryoawakening.client.render.GalePipeExhaustBlockEntityRenderer
 import com.howlite.cryoawakening.client.render.LumeshStemBlockEntityRenderer
 import com.howlite.cryoawakening.client.render.gui.BreezeFoundryScreen
+import com.howlite.cryoawakening.client.render.gui.CryoReviverScreen
+import com.howlite.cryoawakening.client.render.gui.ExcavationTableScreen
 import com.howlite.cryoawakening.screen.ModMenuTypes
 import net.minecraft.client.gui.screens.MenuScreens
 import com.howlite.cryoawakening.client.render.armor.FossilizedHelmetRenderProvider
@@ -18,6 +21,8 @@ import com.howlite.cryoawakening.client.render.entity.GawkerRenderer
 import com.howlite.cryoawakening.client.render.entity.GlaciopodRenderer
 import com.howlite.cryoawakening.client.render.entity.GaleBoomerangRenderer
 import com.howlite.cryoawakening.client.render.entity.ClawshotAnchorEntityRenderer
+import com.howlite.cryoawakening.client.render.entity.TheSprouterRenderer
+import com.howlite.cryoawakening.client.render.entity.TheThawerRenderer
 import com.howlite.cryoawakening.entity.ModEntities
 import com.howlite.cryoawakening.item.ClawshotItem
 import com.howlite.cryoawakening.item.GeoArmorItem
@@ -65,6 +70,18 @@ object CryoAwakeningClient : ClientModInitializer {
 		EntityRenderers.register(
 			ModEntities.CLAWSHOT_ANCHOR,
 			::ClawshotAnchorEntityRenderer
+		)
+
+		// Enregistrement du renderer de The Thawer (créature préhistorique dégeleuse style Sniffer + glowmask)
+		EntityRenderers.register(
+			ModEntities.THE_THAWER,
+			::TheThawerRenderer
+		)
+
+		// Enregistrement du renderer de The Sprouter (créature préhistorique semeuse style Sniffer + glowmask)
+		EntityRenderers.register(
+			ModEntities.THE_SPROUTER,
+			::TheSprouterRenderer
 		)
 
 		// Enregistrement du gestionnaire de portage et lancer client du Gawker
@@ -156,8 +173,33 @@ object CryoAwakeningClient : ClientModInitializer {
 			::GalePipeExhaustBlockEntityRenderer
 		)
 
+		// Enregistrement du renderer animé du Bio-Réanimateur Éolien (spécimen flottant dans la chambre vitrée)
+		BlockEntityRenderers.register(
+			ModBlocks.CRYO_REVIVER_BLOCK_ENTITY_TYPE,
+			::CryoReviverBlockEntityRenderer
+		)
+
 		// Enregistrement de l'écran d'interface de la Breeze Foundry
 		MenuScreens.register(ModMenuTypes.BREEZE_FOUNDRY, ::BreezeFoundryScreen)
+
+		// Enregistrement de l'écran d'interface de la Table d'Excavation (mini-jeu 10×8 de fossiles)
+		MenuScreens.register(ModMenuTypes.EXCAVATION_TABLE, ::ExcavationTableScreen)
+
+		// Enregistrement de l'écran d'interface du Bio-Réanimateur Éolien
+		MenuScreens.register(ModMenuTypes.CRYO_REVIVER, ::CryoReviverScreen)
+
+		// Réception de la synchronisation du plateau de la Table d'Excavation
+		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+			com.howlite.cryoawakening.network.ExcavationSyncPayload.ID
+		) { payload, context ->
+			context.client().execute {
+				com.howlite.cryoawakening.client.render.gui.ExcavationTableScreen.latestSync = payload
+				val screen = net.minecraft.client.Minecraft.getInstance().gui.screen()
+				if (screen is com.howlite.cryoawakening.client.render.gui.ExcavationTableScreen) {
+					screen.applySync(payload)
+				}
+			}
+		}
 
 		// Réception du paquet d'ouverture de l'Ecosystem Bench (Diagramme Isométrique de Grotte)
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(

@@ -1,9 +1,11 @@
 package com.howlite.cryoawakening
 
 import com.howlite.cryoawakening.block.BreezeFoundryBlock
+import com.howlite.cryoawakening.block.CryoReviverBlock
 import com.howlite.cryoawakening.block.CryoTombBlock
 import com.howlite.cryoawakening.block.CryoVentBlock
 import com.howlite.cryoawakening.block.EcosystemBenchBlock
+import com.howlite.cryoawakening.block.ExcavationTableBlock
 import com.howlite.cryoawakening.block.GaleBellowsBlock
 import com.howlite.cryoawakening.block.GalePipeBlock
 import com.howlite.cryoawakening.block.GalePipeExhaustBlock
@@ -15,10 +17,14 @@ import com.howlite.cryoawakening.block.ModPressurePlateBlock
 import com.howlite.cryoawakening.block.ModStairBlock
 import com.howlite.cryoawakening.block.LumeshStemBlock
 import com.howlite.cryoawakening.block.PetrifiedLilacLeavesBlock
+import com.howlite.cryoawakening.block.PrehistoricEggBlock
+import com.howlite.cryoawakening.block.PrehistoricEggBlockItem
 import com.howlite.cryoawakening.block.ModTrapDoorBlock
 import com.howlite.cryoawakening.block.entity.BreezeFoundryBlockEntity
+import com.howlite.cryoawakening.block.entity.CryoReviverBlockEntity
 import com.howlite.cryoawakening.block.entity.CryoTombBlockEntity
 import com.howlite.cryoawakening.block.entity.CryoVentBlockEntity
+import com.howlite.cryoawakening.block.entity.ExcavationTableBlockEntity
 import com.howlite.cryoawakening.block.entity.GaleBellowsBlockEntity
 import com.howlite.cryoawakening.block.entity.GalePipeBlockEntity
 import com.howlite.cryoawakening.block.entity.GalePipeExhaustBlockEntity
@@ -171,6 +177,100 @@ object ModBlocks {
             .sound(SoundType.WOOD)
     )
     val ECOSYSTEM_BENCH_ITEM: Item = BlockItem(ECOSYSTEM_BENCH, Item.Properties().setId(ECOSYSTEM_BENCH_ITEM_KEY))
+
+    // --- 1b. Excavation & Blocs Fossiles (Phase 1 Réanimation) ---
+    val EXCAVATION_TABLE_KEY: ResourceKey<Block> = blockKey("excavation_table")
+    val EXCAVATION_TABLE_ITEM_KEY: ResourceKey<Item> = itemKey("excavation_table")
+    val EXCAVATION_TABLE: Block = ExcavationTableBlock(
+        BlockBehaviour.Properties.of()
+            .setId(EXCAVATION_TABLE_KEY)
+            .strength(2.5f, 5.0f)
+            .sound(SoundType.WOOD)
+    )
+    val EXCAVATION_TABLE_ITEM: Item = BlockItem(EXCAVATION_TABLE, Item.Properties().setId(EXCAVATION_TABLE_ITEM_KEY))
+
+    val EXCAVATION_TABLE_BLOCK_ENTITY_TYPE: BlockEntityType<ExcavationTableBlockEntity> =
+        FabricBlockEntityTypeBuilder.create(::ExcavationTableBlockEntity, EXCAVATION_TABLE).build()
+
+    val FOSSILIZED_SHALE_KEY: ResourceKey<Block> = blockKey("fossilized_shale")
+    val FOSSILIZED_SHALE_ITEM_KEY: ResourceKey<Item> = itemKey("fossilized_shale")
+    val FOSSILIZED_SHALE: Block = Block(
+        BlockBehaviour.Properties.of()
+            .setId(FOSSILIZED_SHALE_KEY)
+            .strength(2.8f, 6.0f)
+            .sound(SoundType.STONE)
+            .requiresCorrectToolForDrops()
+    )
+    val FOSSILIZED_SHALE_ITEM: Item = BlockItem(FOSSILIZED_SHALE, Item.Properties().setId(FOSSILIZED_SHALE_ITEM_KEY))
+
+    val GLACIAL_AMBER_KEY: ResourceKey<Block> = blockKey("glacial_amber")
+    val GLACIAL_AMBER_ITEM_KEY: ResourceKey<Item> = itemKey("glacial_amber")
+    val GLACIAL_AMBER: Block = Block(
+        BlockBehaviour.Properties.of()
+            .setId(GLACIAL_AMBER_KEY)
+            .strength(2.4f, 5.0f)
+            .sound(SoundType.GLASS)
+            .lightLevel { 5 }
+            .requiresCorrectToolForDrops()
+    )
+    val GLACIAL_AMBER_ITEM: Item = BlockItem(GLACIAL_AMBER, Item.Properties().setId(GLACIAL_AMBER_ITEM_KEY))
+
+    // --- 1c. Bio-Réanimateur Éolien & Œufs Préhistoriques (Phase 2 Réanimation) ---
+    val CRYO_REVIVER_KEY: ResourceKey<Block> = blockKey("cryo_reviver")
+    val CRYO_REVIVER_ITEM_KEY: ResourceKey<Item> = itemKey("cryo_reviver")
+    val CRYO_REVIVER: Block = CryoReviverBlock(
+        BlockBehaviour.Properties.of()
+            .setId(CRYO_REVIVER_KEY)
+            .strength(3.5f, 6.0f)
+            .sound(SoundType.METAL)
+            .requiresCorrectToolForDrops()
+            .noOcclusion()
+            .lightLevel { if (it.getValue(CryoReviverBlock.ACTIVE)) 11 else 2 }
+    )
+    val CRYO_REVIVER_ITEM: Item = BlockItem(CRYO_REVIVER, Item.Properties().setId(CRYO_REVIVER_ITEM_KEY))
+
+    val CRYO_REVIVER_BLOCK_ENTITY_TYPE: BlockEntityType<CryoReviverBlockEntity> =
+        FabricBlockEntityTypeBuilder.create(::CryoReviverBlockEntity, CRYO_REVIVER).build()
+
+    val THAWER_EGG_KEY: ResourceKey<Block> = blockKey("thawer_egg")
+    val THAWER_EGG_ITEM_KEY: ResourceKey<Item> = itemKey("thawer_egg")
+    val THAWER_EGG: Block = PrehistoricEggBlock(
+        BlockBehaviour.Properties.of()
+            .setId(THAWER_EGG_KEY)
+            .strength(0.6f)
+            .sound(SoundType.CALCITE)
+            .randomTicks()
+            .noOcclusion()
+            .lightLevel { 4 },
+        speciesId = "the_thawer",
+        isThawer = true
+    )
+    val THAWER_EGG_ITEM: Item = PrehistoricEggBlockItem(
+        THAWER_EGG,
+        Item.Properties().setId(THAWER_EGG_ITEM_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.egg.thawer",
+        net.minecraft.ChatFormatting.AQUA
+    )
+
+    val SPROUTER_EGG_KEY: ResourceKey<Block> = blockKey("sprouter_egg")
+    val SPROUTER_EGG_ITEM_KEY: ResourceKey<Item> = itemKey("sprouter_egg")
+    val SPROUTER_EGG: Block = PrehistoricEggBlock(
+        BlockBehaviour.Properties.of()
+            .setId(SPROUTER_EGG_KEY)
+            .strength(0.6f)
+            .sound(SoundType.CALCITE)
+            .randomTicks()
+            .noOcclusion()
+            .lightLevel { 4 },
+        speciesId = "the_sprouter",
+        isThawer = false
+    )
+    val SPROUTER_EGG_ITEM: Item = PrehistoricEggBlockItem(
+        SPROUTER_EGG,
+        Item.Properties().setId(SPROUTER_EGG_ITEM_KEY).stacksTo(16),
+        "tooltip.cryo-awakening.egg.sprouter",
+        net.minecraft.ChatFormatting.GREEN
+    )
 
     val BISMUTH_ORE_SHIVERING_SHALE_KEY: ResourceKey<Block> = blockKey("bismuth_ore_shivering_shale")
     val BISMUTH_ORE_SHIVERING_SHALE_ITEM_KEY: ResourceKey<Item> = itemKey("bismuth_ore_shivering_shale")
@@ -494,6 +594,19 @@ object ModBlocks {
             output.accept(GALE_BELLOWS_ITEM)
             output.accept(BREEZE_FOUNDRY_ITEM)
             output.accept(ECOSYSTEM_BENCH_ITEM)
+            output.accept(EXCAVATION_TABLE_ITEM)
+            output.accept(CRYO_REVIVER_ITEM)
+            output.accept(FOSSILIZED_SHALE_ITEM)
+            output.accept(GLACIAL_AMBER_ITEM)
+            output.accept(com.howlite.cryoawakening.item.ModItems.EXCAVATION_CHISEL)
+            output.accept(com.howlite.cryoawakening.item.ModItems.FOSSIL_FRAGMENTS)
+            output.accept(com.howlite.cryoawakening.item.ModItems.INTACT_LILAC_FOSSIL)
+            output.accept(com.howlite.cryoawakening.item.ModItems.INTACT_LUMESH_SPORE)
+            output.accept(com.howlite.cryoawakening.item.ModItems.INTACT_RIMEBLOOM_MOSS)
+            output.accept(com.howlite.cryoawakening.item.ModItems.INTACT_THAWER_FOSSIL)
+            output.accept(com.howlite.cryoawakening.item.ModItems.INTACT_SPROUTER_FOSSIL)
+            output.accept(THAWER_EGG_ITEM)
+            output.accept(SPROUTER_EGG_ITEM)
             output.accept(BISMUTH_ORE_SHIVERING_SHALE_ITEM)
             output.accept(TELLURIUM_ORE_ITEM)
             output.accept(com.howlite.cryoawakening.item.ModItems.RAW_BISMUTH)
@@ -572,6 +685,8 @@ object ModBlocks {
 
             // Entités & Armes
             output.accept(com.howlite.cryoawakening.item.ModItems.GAWKER_SPAWN_EGG)
+            output.accept(com.howlite.cryoawakening.item.ModItems.THAWER_SPAWN_EGG)
+            output.accept(com.howlite.cryoawakening.item.ModItems.SPROUTER_SPAWN_EGG)
             output.accept(com.howlite.cryoawakening.item.ModItems.GAWKER_FUR)
             output.accept(com.howlite.cryoawakening.item.ModItems.GAWK_BOMB)
             output.accept(com.howlite.cryoawakening.item.ModItems.GALE_BOOMERANG)
@@ -616,6 +731,12 @@ object ModBlocks {
         registerBlock(GALE_BELLOWS_KEY, GALE_BELLOWS, GALE_BELLOWS_ITEM_KEY, GALE_BELLOWS_ITEM)
         registerBlock(BREEZE_FOUNDRY_KEY, BREEZE_FOUNDRY, BREEZE_FOUNDRY_ITEM_KEY, BREEZE_FOUNDRY_ITEM)
         registerBlock(ECOSYSTEM_BENCH_KEY, ECOSYSTEM_BENCH, ECOSYSTEM_BENCH_ITEM_KEY, ECOSYSTEM_BENCH_ITEM)
+        registerBlock(EXCAVATION_TABLE_KEY, EXCAVATION_TABLE, EXCAVATION_TABLE_ITEM_KEY, EXCAVATION_TABLE_ITEM)
+        registerBlock(CRYO_REVIVER_KEY, CRYO_REVIVER, CRYO_REVIVER_ITEM_KEY, CRYO_REVIVER_ITEM)
+        registerBlock(FOSSILIZED_SHALE_KEY, FOSSILIZED_SHALE, FOSSILIZED_SHALE_ITEM_KEY, FOSSILIZED_SHALE_ITEM)
+        registerBlock(GLACIAL_AMBER_KEY, GLACIAL_AMBER, GLACIAL_AMBER_ITEM_KEY, GLACIAL_AMBER_ITEM)
+        registerBlock(THAWER_EGG_KEY, THAWER_EGG, THAWER_EGG_ITEM_KEY, THAWER_EGG_ITEM)
+        registerBlock(SPROUTER_EGG_KEY, SPROUTER_EGG, SPROUTER_EGG_ITEM_KEY, SPROUTER_EGG_ITEM)
         registerBlock(BISMUTH_ORE_SHIVERING_SHALE_KEY, BISMUTH_ORE_SHIVERING_SHALE, BISMUTH_ORE_SHIVERING_SHALE_ITEM_KEY, BISMUTH_ORE_SHIVERING_SHALE_ITEM)
         registerBlock(TELLURIUM_ORE_KEY, TELLURIUM_ORE, TELLURIUM_ORE_ITEM_KEY, TELLURIUM_ORE_ITEM)
         registerBlock(FROZEN_FLYSCH_KEY, FROZEN_FLYSCH, FROZEN_FLYSCH_ITEM_KEY, FROZEN_FLYSCH_ITEM)
@@ -725,6 +846,16 @@ object ModBlocks {
             BuiltInRegistries.BLOCK_ENTITY_TYPE,
             CryoAwakening.id("breeze_foundry"),
             BREEZE_FOUNDRY_BLOCK_ENTITY_TYPE
+        )
+        Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            CryoAwakening.id("excavation_table"),
+            EXCAVATION_TABLE_BLOCK_ENTITY_TYPE
+        )
+        Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            CryoAwakening.id("cryo_reviver"),
+            CRYO_REVIVER_BLOCK_ENTITY_TYPE
         )
 
         // Enregistrement des menus / conteneurs

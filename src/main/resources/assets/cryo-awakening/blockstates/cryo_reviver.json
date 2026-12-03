@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,active=false": { "model": "cryo-awakening:block/cryo_reviver" },
+    "facing=south,active=false": { "model": "cryo-awakening:block/cryo_reviver", "y": 180 },
+    "facing=west,active=false":  { "model": "cryo-awakening:block/cryo_reviver", "y": 270 },
+    "facing=east,active=false":  { "model": "cryo-awakening:block/cryo_reviver", "y": 90 },
+    "facing=north,active=true":  { "model": "cryo-awakening:block/cryo_reviver_active" },
+    "facing=south,active=true":  { "model": "cryo-awakening:block/cryo_reviver_active", "y": 180 },
+    "facing=west,active=true":   { "model": "cryo-awakening:block/cryo_reviver_active", "y": 270 },
+    "facing=east,active=true":   { "model": "cryo-awakening:block/cryo_reviver_active", "y": 90 }
+  }
+}

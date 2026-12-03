@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "cryo-awakening:block/cryo_reviver_front",
+    "base": "cryo-awakening:block/cryo_reviver_base",
+    "front": "cryo-awakening:block/cryo_reviver_front",
+    "top": "cryo-awakening:block/cryo_reviver_top",
+    "glass": "cryo-awakening:block/cryo_reviver_glass",
+    "core": "cryo-awakening:block/cryo_reviver_core"
+  },
+  "elements": [
+    {
+      "name": "base_pedestal",
+      "from": [0, 0, 0],
+      "to": [16, 5, 16],
+      "faces": {
+        "north": { "uv": [0, 11, 16, 16], "texture": "#front" },
+        "south": { "uv": [0, 11, 16, 16], "texture": "#base" },
+        "east":  { "uv": [0, 11, 16, 16], "texture": "#base" },
+        "west":  { "uv": [0, 11, 16, 16], "texture": "#base" },
+        "up":    { "uv": [0, 0, 16, 16],  "texture": "#core" },
+        "down":  { "uv": [0, 0, 16, 16],  "texture": "#base", "cullface": "down" }
+      }
+    },
+    {
+      "name": "emitter_pad",
+      "from": [4, 5, 4],
+      "to": [12, 6, 12],
+      "faces": {
+        "north": { "uv": [4, 4, 12, 5], "texture": "#core" },
+        "south": { "uv": [4, 4, 12, 5], "texture": "#core" },
+        "east":  { "uv": [4, 4, 12, 5], "texture": "#core" },
+        "west":  { "uv": [4, 4, 12, 5], "texture": "#core" },
+        "up":    { "uv": [3, 3, 13, 13], "texture": "#core" }
+      }
+    },
+    {
+      "name": "top_cap",
+      "from": [0, 14, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 2], "texture": "#front" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#base" },
+        "east":  { "uv": [0, 0, 16, 2], "texture": "#base" },
+        "west":  { "uv": [0, 0, 16, 2], "texture": "#base" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top", "cullface": "up" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#core" }
+      }
+    },
+    {
+      "name": "pillar_nw",
+      "from": [0, 5, 0],
+      "to": [2, 14, 2],
+      "faces": {
+        "north": { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "south": { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "east":  { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "west":  { "uv": [0, 2, 2, 11], "texture": "#base" }
+      }
+    },
+    {
+      "name": "pillar_ne",
+      "from": [14, 5, 0],
+      "to": [16, 14, 2],
+      "faces": {
+        "north": { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "south": { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "east":  { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "west":  { "uv": [14, 2, 16, 11], "texture": "#base" }
+      }
+    },
+    {
+      "name": "pillar_sw",
+      "from": [0, 5, 14],
+      "to": [2, 14, 16],
+      "faces": {
+        "north": { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "south": { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "east":  { "uv": [0, 2, 2, 11], "texture": "#base" },
+        "west":  { "uv": [0, 2, 2, 11], "texture": "#base" }
+      }
+    },
+    {
+      "name": "pillar_se",
+      "from": [14, 5, 14],
+      "to": [16, 14, 16],
+      "faces": {
+        "north": { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "south": { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "east":  { "uv": [14, 2, 16, 11], "texture": "#base" },
+        "west":  { "uv": [14, 2, 16, 11], "texture": "#base" }
+      }
+    },
+    {
+      "name": "glass_chamber",
+      "from": [1, 5, 1],
+      "to": [15, 14, 15],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#glass" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#glass" }
+      }
+    }
+  ]
+}

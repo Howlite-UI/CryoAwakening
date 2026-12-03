@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "items": "cryo-awakening:excavation_chisel"
+                  }
+                }
+              ],
+              "name": "cryo-awakening:glacial_amber"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "count": {
+                    "max": 3.0,
+                    "min": 1.0,
+                    "type": "minecraft:uniform"
+                  },
+                  "function": "minecraft:set_count"
+                },
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "cryo-awakening:fossil_fragments"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

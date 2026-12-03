@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "hatch=0": { "model": "cryo-awakening:block/thawer_egg" },
+    "hatch=1": { "model": "cryo-awakening:block/thawer_egg" },
+    "hatch=2": { "model": "cryo-awakening:block/thawer_egg" }
+  }
+}

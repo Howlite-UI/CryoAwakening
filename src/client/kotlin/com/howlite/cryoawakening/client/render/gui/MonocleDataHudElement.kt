@@ -2,10 +2,12 @@ package com.howlite.cryoawakening.client.render.gui
 
 import com.howlite.cryoawakening.CryoAwakening
 import com.howlite.cryoawakening.block.BreezeFoundryBlock
+import com.howlite.cryoawakening.block.CryoReviverBlock
 import com.howlite.cryoawakening.block.GaleBellowsBlock
 import com.howlite.cryoawakening.block.GalePipeExhaustBlock
 import com.howlite.cryoawakening.block.GaleTankBlock
 import com.howlite.cryoawakening.block.entity.BreezeFoundryBlockEntity
+import com.howlite.cryoawakening.block.entity.CryoReviverBlockEntity
 import com.howlite.cryoawakening.block.entity.CryoVentBlockEntity
 import com.howlite.cryoawakening.block.entity.GaleBellowsBlockEntity
 import com.howlite.cryoawakening.block.entity.GalePipeExhaustBlockEntity
@@ -101,6 +103,16 @@ object MonocleDataHudElement : HudElement {
                 windCapacity = storage.capacity
             } else {
                 windCapacity = 10000
+            }
+        } else if (state.block is CryoReviverBlock) {
+            title = "cryo reviver"
+            val reviverBe = be as? CryoReviverBlockEntity
+            val storage = reviverBe?.windStorage
+            if (storage != null) {
+                windAmount = storage.wind
+                windCapacity = storage.capacity
+            } else {
+                windCapacity = 12000
             }
         } else if (state.block is GaleBellowsBlock) {
             title = "gale bellows"

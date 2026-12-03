@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "cryo-awakening:tellurobismuthite_ingot",
+    "G": "minecraft:glass",
+    "L": "cryo-awakening:dross_glass_lens",
+    "P": "cryo-awakening:gale_pipe"
+  },
+  "pattern": [
+    "TGT",
+    "GLG",
+    "TPT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cryo-awakening:cryo_reviver"
+  }
+}

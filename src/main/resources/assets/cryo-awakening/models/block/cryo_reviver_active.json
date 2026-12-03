@@ -1,0 +1,8 @@
+{
+  "parent": "cryo-awakening:block/cryo_reviver",
+  "textures": {
+    "particle": "cryo-awakening:block/cryo_reviver_front_active",
+    "front": "cryo-awakening:block/cryo_reviver_front_active",
+    "core": "cryo-awakening:block/cryo_reviver_core_active"
+  }
+}
