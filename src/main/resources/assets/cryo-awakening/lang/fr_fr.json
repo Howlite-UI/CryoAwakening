@@ -247,5 +247,9 @@
   "entity.cryo-awakening.the_thawer": "The Thawer",
   "item.cryo-awakening.thawer_spawn_egg": "Œuf d'apparition de The Thawer",
   "entity.cryo-awakening.the_sprouter": "The Sprouter",
-  "item.cryo-awakening.sprouter_spawn_egg": "Œuf d'apparition de The Sprouter"
+  "item.cryo-awakening.sprouter_spawn_egg": "Œuf d'apparition de The Sprouter",
+  "block.cryo-awakening.wall_rail": "Crémaillère Murale",
+  "item.cryo-awakening.wall_rail": "Crémaillère Murale",
+  "item.cryo-awakening.spinner": "Aérouage",
+  "entity.cryo-awakening.spinner": "Aérouage"
 }

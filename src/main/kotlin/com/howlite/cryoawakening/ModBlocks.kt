@@ -20,6 +20,7 @@ import com.howlite.cryoawakening.block.PetrifiedLilacLeavesBlock
 import com.howlite.cryoawakening.block.PrehistoricEggBlock
 import com.howlite.cryoawakening.block.PrehistoricEggBlockItem
 import com.howlite.cryoawakening.block.ModTrapDoorBlock
+import com.howlite.cryoawakening.block.WallRailBlock
 import com.howlite.cryoawakening.block.entity.BreezeFoundryBlockEntity
 import com.howlite.cryoawakening.block.entity.CryoReviverBlockEntity
 import com.howlite.cryoawakening.block.entity.CryoTombBlockEntity
@@ -79,6 +80,19 @@ object ModBlocks {
 
     val CRYO_VENT_BLOCK_ENTITY_TYPE: BlockEntityType<CryoVentBlockEntity> =
         FabricBlockEntityTypeBuilder.create(::CryoVentBlockEntity, CRYO_VENT).build()
+
+    // Rail mural en crémaillère métallique pour l'Aérouage (Spinner)
+    val WALL_RAIL_KEY: ResourceKey<Block> = blockKey("wall_rail")
+    val WALL_RAIL_ITEM_KEY: ResourceKey<Item> = itemKey("wall_rail")
+    val WALL_RAIL: Block = WallRailBlock(
+        BlockBehaviour.Properties.of()
+            .setId(WALL_RAIL_KEY)
+            .strength(0.7f, 6.0f)
+            .sound(SoundType.METAL)
+            .noCollision()
+            .noOcclusion()
+    )
+    val WALL_RAIL_ITEM: Item = BlockItem(WALL_RAIL, Item.Properties().setId(WALL_RAIL_ITEM_KEY))
 
     val CRYO_TOMB_KEY: ResourceKey<Block> = blockKey("cryo_tomb")
     val CRYO_TOMB_ITEM_KEY: ResourceKey<Item> = itemKey("cryo_tomb")
@@ -691,6 +705,8 @@ object ModBlocks {
             output.accept(com.howlite.cryoawakening.item.ModItems.GAWK_BOMB)
             output.accept(com.howlite.cryoawakening.item.ModItems.GALE_BOOMERANG)
             output.accept(com.howlite.cryoawakening.item.ModItems.CLAWSHOT)
+            output.accept(com.howlite.cryoawakening.item.ModItems.SPINNER)
+            output.accept(WALL_RAIL_ITEM)
             output.accept(com.howlite.cryoawakening.item.ModItems.INFILTRATION_PEARL)
 
             // Livres enchantés du Gale Boomerang
@@ -724,6 +740,7 @@ object ModBlocks {
     fun register() {
         // Enregistrement des blocs et items de base
         registerBlock(CRYO_VENT_KEY, CRYO_VENT, CRYO_VENT_ITEM_KEY, CRYO_VENT_ITEM)
+        registerBlock(WALL_RAIL_KEY, WALL_RAIL, WALL_RAIL_ITEM_KEY, WALL_RAIL_ITEM)
         registerBlock(CRYO_TOMB_KEY, CRYO_TOMB, CRYO_TOMB_ITEM_KEY, CRYO_TOMB_ITEM)
         registerBlock(GALE_TANK_KEY, GALE_TANK, GALE_TANK_ITEM_KEY, GALE_TANK_ITEM)
         registerBlock(GALE_PIPE_KEY, GALE_PIPE, GALE_PIPE_ITEM_KEY, GALE_PIPE_ITEM)

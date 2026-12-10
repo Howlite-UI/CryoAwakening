@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "ITI",
+    "I I"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "T": "cryo-awakening:tellurobismuthite_ingot"
+  },
+  "result": {
+    "id": "cryo-awakening:wall_rail",
+    "count": 16
+  }
+}

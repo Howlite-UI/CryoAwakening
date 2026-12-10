@@ -26,6 +26,7 @@ object CryoAwakening : ModInitializer {
 		com.howlite.cryoawakening.event.BoomerangServerHandler.register() // Enregistre le payload et receiver du Gale Boomerang
 		com.howlite.cryoawakening.event.PipeExhaustServerHandler.register() // Enregistre le payload et receiver du Pipe Exhaust
 		com.howlite.cryoawakening.event.ClawshotServerHandler.register() // Enregistre le payload et receiver du Clawshot (mou / rappel)
+		com.howlite.cryoawakening.event.SpinnerServerHandler.register() // Enregistre le payload et receiver de l'Aérouage (saut / boost)
 		com.howlite.cryoawakening.event.InfiltrationServerHandler.register() // Enregistre le système d'Infiltration Pearl (style TOTK Ascend)
 		com.howlite.cryoawakening.event.ExcavationServerHandler.register() // Enregistre la Table d'Excavation et le mini-jeu de fossiles
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(

@@ -247,5 +247,9 @@
   "entity.cryo-awakening.the_thawer": "The Thawer",
   "item.cryo-awakening.thawer_spawn_egg": "The Thawer Spawn Egg",
   "entity.cryo-awakening.the_sprouter": "The Sprouter",
-  "item.cryo-awakening.sprouter_spawn_egg": "The Sprouter Spawn Egg"
+  "item.cryo-awakening.sprouter_spawn_egg": "The Sprouter Spawn Egg",
+  "block.cryo-awakening.wall_rail": "Wall Rack Rail",
+  "item.cryo-awakening.wall_rail": "Wall Rack Rail",
+  "item.cryo-awakening.spinner": "Spinner",
+  "entity.cryo-awakening.spinner": "Spinner"
 }

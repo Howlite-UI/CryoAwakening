@@ -16,15 +16,18 @@ import com.howlite.cryoawakening.screen.ModMenuTypes
 import net.minecraft.client.gui.screens.MenuScreens
 import com.howlite.cryoawakening.client.render.armor.FossilizedHelmetRenderProvider
 import com.howlite.cryoawakening.client.render.item.ClawshotRenderProvider
+import com.howlite.cryoawakening.client.render.item.SpinnerRenderProvider
 import com.howlite.cryoawakening.client.render.entity.GawkBombRenderer
 import com.howlite.cryoawakening.client.render.entity.GawkerRenderer
 import com.howlite.cryoawakening.client.render.entity.GlaciopodRenderer
 import com.howlite.cryoawakening.client.render.entity.GaleBoomerangRenderer
 import com.howlite.cryoawakening.client.render.entity.ClawshotAnchorEntityRenderer
+import com.howlite.cryoawakening.client.render.entity.SpinnerEntityRenderer
 import com.howlite.cryoawakening.client.render.entity.TheSprouterRenderer
 import com.howlite.cryoawakening.client.render.entity.TheThawerRenderer
 import com.howlite.cryoawakening.entity.ModEntities
 import com.howlite.cryoawakening.item.ClawshotItem
+import com.howlite.cryoawakening.item.SpinnerItem
 import com.howlite.cryoawakening.item.GeoArmorItem
 import com.howlite.cryoawakening.item.ModItems
 import com.howlite.cryoawakening.worldgen.CryoWorldGenConfig
@@ -72,6 +75,13 @@ object CryoAwakeningClient : ClientModInitializer {
 			::ClawshotAnchorEntityRenderer
 		)
 
+		// Enregistrement du renderer de l'Aérouage (Spinner 3D Zelda TP)
+		EntityRenderers.register(
+			ModEntities.SPINNER,
+			::SpinnerEntityRenderer
+		)
+		SpinnerItem.RENDER_PROVIDER = SpinnerRenderProvider
+
 		// Enregistrement du renderer de The Thawer (créature préhistorique dégeleuse style Sniffer + glowmask)
 		EntityRenderers.register(
 			ModEntities.THE_THAWER,
@@ -95,6 +105,9 @@ object CryoAwakeningClient : ClientModInitializer {
 
 		// Enregistrement du gestionnaire client de rappel et mou de chaîne du Clawshot
 		com.howlite.cryoawakening.client.event.ClawshotClientHandler.register()
+
+		// Enregistrement du gestionnaire client d'entrées de l'Aérouage (saut / boost)
+		com.howlite.cryoawakening.client.event.SpinnerClientHandler.register()
 
 		// Enregistrement du système d'Infiltration Pearl (visée plafond 3D, animations caméra, vortex & émergence)
 		com.howlite.cryoawakening.client.event.InfiltrationClientHandler.register()

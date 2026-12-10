@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "TBT",
+    " T "
+  ],
+  "key": {
+    "T": "cryo-awakening:tellurobismuthite_ingot",
+    "B": "minecraft:breeze_rod"
+  },
+  "result": {
+    "id": "cryo-awakening:spinner",
+    "count": 1
+  }
+}

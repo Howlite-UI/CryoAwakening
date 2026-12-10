@@ -1,0 +1,33 @@
+{
+  "multipart": [
+    { "when": { "facing": "south", "shape": "horizontal" },      "apply": { "model": "cryo-awakening:block/wall_rail_horizontal", "y": 0 } },
+    { "when": { "facing": "west",  "shape": "horizontal" },      "apply": { "model": "cryo-awakening:block/wall_rail_horizontal", "y": 90 } },
+    { "when": { "facing": "north", "shape": "horizontal" },      "apply": { "model": "cryo-awakening:block/wall_rail_horizontal", "y": 180 } },
+    { "when": { "facing": "east",  "shape": "horizontal" },      "apply": { "model": "cryo-awakening:block/wall_rail_horizontal", "y": 270 } },
+
+    { "when": { "facing": "south", "shape": "ascending_left" },  "apply": { "model": "cryo-awakening:block/wall_rail_ascending_left", "y": 0 } },
+    { "when": { "facing": "west",  "shape": "ascending_left" },  "apply": { "model": "cryo-awakening:block/wall_rail_ascending_left", "y": 90 } },
+    { "when": { "facing": "north", "shape": "ascending_left" },  "apply": { "model": "cryo-awakening:block/wall_rail_ascending_left", "y": 180 } },
+    { "when": { "facing": "east",  "shape": "ascending_left" },  "apply": { "model": "cryo-awakening:block/wall_rail_ascending_left", "y": 270 } },
+
+    { "when": { "facing": "south", "shape": "ascending_right" }, "apply": { "model": "cryo-awakening:block/wall_rail_ascending_right", "y": 0 } },
+    { "when": { "facing": "west",  "shape": "ascending_right" }, "apply": { "model": "cryo-awakening:block/wall_rail_ascending_right", "y": 90 } },
+    { "when": { "facing": "north", "shape": "ascending_right" }, "apply": { "model": "cryo-awakening:block/wall_rail_ascending_right", "y": 180 } },
+    { "when": { "facing": "east",  "shape": "ascending_right" }, "apply": { "model": "cryo-awakening:block/wall_rail_ascending_right", "y": 270 } },
+
+    { "when": { "facing": "south", "shape": "inner_left" },      "apply": { "model": "cryo-awakening:block/wall_rail_inner_left", "y": 0 } },
+    { "when": { "facing": "west",  "shape": "inner_left" },      "apply": { "model": "cryo-awakening:block/wall_rail_inner_left", "y": 90 } },
+    { "when": { "facing": "north", "shape": "inner_left" },      "apply": { "model": "cryo-awakening:block/wall_rail_inner_left", "y": 180 } },
+    { "when": { "facing": "east",  "shape": "inner_left" },      "apply": { "model": "cryo-awakening:block/wall_rail_inner_left", "y": 270 } },
+
+    { "when": { "facing": "south", "shape": "inner_right" },     "apply": { "model": "cryo-awakening:block/wall_rail_inner_right", "y": 0 } },
+    { "when": { "facing": "west",  "shape": "inner_right" },     "apply": { "model": "cryo-awakening:block/wall_rail_inner_right", "y": 90 } },
+    { "when": { "facing": "north", "shape": "inner_right" },     "apply": { "model": "cryo-awakening:block/wall_rail_inner_right", "y": 180 } },
+    { "when": { "facing": "east",  "shape": "inner_right" },     "apply": { "model": "cryo-awakening:block/wall_rail_inner_right", "y": 270 } },
+
+    { "when": { "facing": "south", "extend_left": "true" },      "apply": { "model": "cryo-awakening:block/wall_rail_outer_corner", "y": 0 } },
+    { "when": { "facing": "west",  "extend_left": "true" },      "apply": { "model": "cryo-awakening:block/wall_rail_outer_corner", "y": 90 } },
+    { "when": { "facing": "north", "extend_left": "true" },      "apply": { "model": "cryo-awakening:block/wall_rail_outer_corner", "y": 180 } },
+    { "when": { "facing": "east",  "extend_left": "true" },      "apply": { "model": "cryo-awakening:block/wall_rail_outer_corner", "y": 270 } }
+  ]
+}

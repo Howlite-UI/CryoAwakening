@@ -97,6 +97,14 @@ object ModItems {
             .enchantable(15)
     )
 
+    val SPINNER_KEY: ResourceKey<Item> = itemKey("spinner")
+    val SPINNER: Item = SpinnerItem(
+        Item.Properties()
+            .setId(SPINNER_KEY)
+            .stacksTo(1)
+            .enchantable(15)
+    )
+
     val INFILTRATION_PEARL_KEY: ResourceKey<Item> = itemKey("infiltration_pearl")
     val INFILTRATION_PEARL: Item = InfiltrationPearlItem(
         Item.Properties()
@@ -313,6 +321,7 @@ object ModItems {
         Registry.register(BuiltInRegistries.ITEM, GAWK_BOMB_KEY, GAWK_BOMB)
         Registry.register(BuiltInRegistries.ITEM, GALE_BOOMERANG_KEY, GALE_BOOMERANG)
         Registry.register(BuiltInRegistries.ITEM, CLAWSHOT_KEY, CLAWSHOT)
+        Registry.register(BuiltInRegistries.ITEM, SPINNER_KEY, SPINNER)
         Registry.register(BuiltInRegistries.ITEM, INFILTRATION_PEARL_KEY, INFILTRATION_PEARL)
         Registry.register(BuiltInRegistries.ITEM, EXCAVATION_CHISEL_KEY, EXCAVATION_CHISEL)
         Registry.register(BuiltInRegistries.ITEM, FOSSIL_FRAGMENTS_KEY, FOSSIL_FRAGMENTS)
